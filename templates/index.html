@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Σύστημα Εγγραφών Αθλητών</h1>
+    <p class="lead">Πρακτική δοκιμή της διαδικασίας συλλόγου → ομοσπονδίας → διαιτητή</p>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid stats">
+  <div class="stat-card">
+    <div class="stat">{{ stats['total'] or 0 }}</div>
+    <div class="stat-label">Σύνολο εγγραφών</div>
+  </div>
+  <div class="stat-card eligible">
+    <div class="stat">{{ stats['eligible'] or 0 }}</div>
+    <div class="stat-label">Επιλέξιμοι</div>
+  </div>
+  <div class="stat-card pending">
+    <div class="stat">{{ stats['pending'] or 0 }}</div>
+    <div class="stat-label">Εκκρεμείς</div>
+  </div>
+  <div class="stat-card blocked">
+    <div class="stat">{{ stats['blocked'] or 0 }}</div>
+    <div class="stat-label">Μη επιλέξιμοι</div>
+  </div>
+</div>
+<div class="grid two">
+  <div class="card">
+    <h2>Τι περιλαμβάνει η v2</h2>
+    <ul style="padding-left:18px;line-height:2">
+      <li>Καταχώρηση συλλόγου ανά αθλητή</li>
+      <li>Έλεγχο ομοσπονδίας με κατάσταση επιλεξιμότητας</li>
+      <li>Dashboard συλλόγων</li>
+      <li>CSV export</li>
+      <li>Δημόσια σελίδα αθλητή για QR lookup</li>
+      <li>Seeded demo εγγραφές</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Γρήγορες δοκιμές</h2>
+    <p><strong>Demo Αρ. Μητρώου:</strong> HTTF-1001, HTTF-1002, HTTF-1003</p>
+    <p style="margin-top:10px"><strong>QR-style URLs:</strong></p>
+    <p><code>/athlete/HTTF-1001</code></p>
+    <p><code>/athlete/HTTF-1002</code></p>
+  </div>
+</div>
+<div class="card">
+  <h2>Τελευταίες εγγραφές</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Αρ. Μητρώου</th><th>Ονοματεπώνυμο</th><th>Σύλλογος</th><th>Κατάσταση</th></tr>
+    </thead>
+    <tbody>
+    {% for a in latest %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><strong>{{ a['httf_id'] }}</strong></td>
+      <td>{{ a['first_name'] }} {{ a['last_name'] }}</td>
+      <td>{{ a['club_name'] }}</td>
+      <td><span class="badge {{ a['status']|status_class }}">{{ a['status'] }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

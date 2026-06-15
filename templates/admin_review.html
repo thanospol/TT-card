@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Έλεγχος Εγγραφής</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid two">
+  <div class="card">
+    <h2>{{ athlete['first_name'] }} {{ athlete['last_name'] }}</h2>
+    <p><strong>Αρ. Μητρώου Ομοσπονδίας:</strong> {{ athlete['httf_id'] }}</p>
+    <p><strong>Σύλλογος:</strong> {{ athlete['club_name'] }}</p>
+    <p><strong>Ιδιότητα:</strong> {{ athlete['role'] }}</p>
+    <p><strong>Τρέχουσα κατάσταση:</strong> <span class="badge {{ athlete['status']|status_class }}">{{ athlete['status'] }}</span></p>
+    <p><strong>Προτεινόμενη αρχική αξιολόγηση:</strong> {{ suggested }}</p>
+    <p><strong>Ιατρική βεβαίωση:</strong> {{ 'Ναι' if athlete['medical_file'] else 'Όχι' }}</p>
+    <p><strong>Όροι συμμετοχής:</strong> {{ 'Ναι' if athlete['terms_file'] else 'Όχι' }}</p>
+    <p><strong>Απόδειξη πληρωμής:</strong> {{ 'Ναι' if athlete['payment_receipt_file'] else 'Όχι' }}</p>
+    <p><strong>Σελίδα QR/public:</strong> <a href="{{ url_for('athlete_public', httf_id=athlete['httf_id']) }}">{{ request.host_url.rstrip('/') }}{{ url_for('athlete_public', httf_id=athlete['httf_id']) }}</a></p>
+  </div>
+  <form method="post" class="card form-grid">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Κατάσταση Επιλεξιμότητας
+      <select name="status" required>
+        {% for s in statuses %}<option value="{{ s }}" {% if athlete['status'] == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Ημερομηνία Λήξης Ιατρικής Βεβαίωσης<input type="date" name="medical_expiry" value="{{ athlete['medical_expiry'] or '' }}"></label>
+    <label>Αριθμός Δελτίου ΕΤΤΟ<input name="federation_license" value="{{ athlete['federation_license'] or '' }}"></label>
+    <label>Ελεγκτής Ομοσπονδίας<input name="reviewed_by" value="{{ athlete['reviewed_by'] or '' }}"></label>
+    <label>Παρατηρήσεις<textarea name="notes">{{ athlete['notes'] or '' }}</textarea></label>
+    <div><button type="submit">Αποθήκευση</button></div>
+  </form>
+</div>
+{% endblock %}

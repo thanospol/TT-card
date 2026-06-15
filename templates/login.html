@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Σύνδεση</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid two">
+  <form method="post" class="card form-grid">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <h2>Πρόσβαση Χρήστη</h2>
+    <label>Email<input type="email" name="email" autocomplete="username" required autofocus></label>
+    <label>Κωδικός<input type="password" name="password" autocomplete="current-password" required></label>
+    <div><button type="submit">Σύνδεση</button></div>
+  </form>
+  <div class="card">
+    <h2>Demo λογαριασμοί</h2>
+    <table>
+      <thead><tr><th>Ρόλος</th><th>Email</th><th>Κωδικός</th></tr></thead>
+      <tbody>
+        <tr><td>System Owner</td><td><code>superadmin@httf.local</code></td><td><code>super123</code></td></tr>
+        <tr><td>Ομοσπονδία</td><td><code>admin@httf.local</code></td><td><code>admin123</code></td></tr>
+        <tr><td>Σύλλογος</td><td><code>club@httf.local</code></td><td><code>club123</code></td></tr>
+        <tr><td>Διαιτητής</td><td><code>referee@httf.local</code></td><td><code>referee123</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

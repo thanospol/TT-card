@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'ΕΦΟΕΠΑ – Σύστημα Εγγραφών' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <img src="{{ url_for('static', filename='httf_logo.jpg') }}" alt="ΕΦΟΕΠΑ Logo">
+        <div class="brand-text">
+          <span class="brand-title">ΕΦΟΕΠΑ</span>
+          <span class="brand-subtitle">Ελληνική Φίλαθλη Ομοσπονδία Επιτραπέζιας Αντισφαίρισης</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        {% if current_user %}
+          {% if current_user['role'] != 'referee' %}<a href="{{ url_for('index') }}">Αρχική</a>{% endif %}
+          {% if current_user['role'] in ['club_user', 'federation_admin', 'super_admin'] %}
+            <a href="{{ url_for('submit_athlete') }}">Νέα Καταχώρηση</a>
+            <a href="{{ url_for('club_dashboard') }}">Σύλλογοι</a>
+          {% endif %}
+          {% if current_user['role'] in ['federation_admin', 'super_admin'] %}
+            <a href="{{ url_for('admin_list') }}">Ομοσπονδία</a>
+          {% endif %}
+          {% if current_user['role'] in ['referee', 'federation_admin', 'super_admin'] %}
+            <a href="{{ url_for('referee_lookup') }}">Διαιτητής</a>
+          {% endif %}
+          <span class="user-pill">{{ current_user['full_name'] }}</span>
+          <form method="post" action="{{ url_for('logout') }}" class="nav-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="nav-button">Έξοδος</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Σύνδεση</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% block banner %}{% endblock %}
+
+  <main class="main">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <section class="sponsors">
+    <div class="container">
+      <h3>Χορηγοί &amp; Συνεργάτες</h3>
+      <div class="sponsors-grid">
+        <a href="https://stigasports.com" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/stiga.jpg') }}" alt="Stiga"></a>
+        <a href="https://my-team.co" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/myteam.png') }}" alt="My-Team"></a>
+        <a href="https://epathla.gov.gr" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/epathla.jpg') }}" alt="Ε.Π.ΑΘΛ.Α."></a>
+        <a href="https://mediterra.institute" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/mediterra.jpg') }}" alt="Mediterra Institute"></a>
+        <a href="https://epathlazeus.gr" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/zeus.jpg') }}" alt="Zeus"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/genesis.jpg') }}" alt="Genesis"></a>
+        <a href="https://transcombi.com.gr" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/transcombi.jpg') }}" alt="Transcombi"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/euroklini.png') }}" alt="Ευρωκλινική"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/gre78.png') }}" alt="GRE78"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/integris.png') }}" alt="Integris"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='sponsors/veeda.png') }}" alt="Veeda"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      &copy; 2026 ΕΦΟΕΠΑ &mdash; Σύστημα Εγγραφών Αθλητών (Prototype)
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Dashboard Συλλόγων</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+{% if can_view_all_clubs %}
+<form method="get" class="inline-form card">
+  <label>Φίλτρο Συλλόγου
+    <select name="club">
+      <option value="">Όλοι</option>
+      {% for c in clubs %}<option value="{{ c }}" {% if club == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit">Εφαρμογή</button>
+</form>
+{% endif %}
+<div class="card">
+  <h2>{% if can_view_all_clubs %}Σύνοψη ανά σύλλογο{% else %}Σύνοψη συλλόγου{% endif %}</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Σύλλογος</th><th>Σύνολο</th><th>Επιλέξιμοι</th><th>Εκκρεμείς</th><th>Μη επιλέξιμοι</th></tr>
+    </thead>
+    <tbody>
+    {% for s in club_summaries %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="{{ url_for('club_dashboard', club=s['club_name']) }}"><strong>{{ s['club_name'] }}</strong></a></td>
+      <td>{{ s['total'] }}</td>
+      <td>{{ s['eligible'] or 0 }}</td>
+      <td>{{ s['pending'] or 0 }}</td>
+      <td>{{ s['blocked'] or 0 }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <div class="row-between">
+    <h2 style="border-bottom:none;padding-bottom:0;margin-bottom:0">{% if club %}Αθλητές: {{ club }}{% else %}Όλες οι εγγραφές{% endif %}</h2>
+    <a class="button secondary" href="{{ url_for('export_csv') }}">{% if can_view_all_clubs %}Export CSV{% else %}Export CSV Συλλόγου{% endif %}</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Αρ. Μητρώου</th><th>Ονοματεπώνυμο</th><th>Σύλλογος</th><th>Ιδιότητα</th><th>Κατάσταση</th><th>Σελίδα</th><th>Επεξεργασία</th></tr>
+    </thead>
+    <tbody>
+    {% for a in athletes %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><strong>{{ a['httf_id'] }}</strong></td>
+      <td>{{ a['first_name'] }} {{ a['last_name'] }}</td>
+      <td>{{ a['club_name'] }}</td>
+      <td>{{ a['role'] }}</td>
+      <td><span class="badge {{ a['status']|status_class }}">{{ a['status'] }}</span></td>
+      <td><a href="{{ url_for('athlete_public', httf_id=a['httf_id']) }}">Προβολή</a></td>
+      <td><a href="{{ url_for('edit_athlete', athlete_id=a['id']) }}">Επεξεργασία</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

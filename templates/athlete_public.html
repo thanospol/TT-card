@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Κάρτα Ελέγχου Συμμετέχοντος</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card public-card">
+  <div class="status-big {{ athlete['status']|status_class }}">{{ athlete['status'] }}</div>
+  <h2>{{ athlete['first_name'] }} {{ athlete['last_name'] }}</h2>
+  <p><strong>Αρ. Μητρώου Ομοσπονδίας:</strong> {{ athlete['httf_id'] }}</p>
+  <p><strong>Σύλλογος:</strong> {{ athlete['club_name'] }}</p>
+  <p><strong>Ιδιότητα:</strong> {{ athlete['role'] }}</p>
+  <p><strong>Αριθμός Δελτίου:</strong> {{ athlete['federation_license'] or '—' }}</p>
+  <p><strong>Ισχύς Ιατρικής Βεβαίωσης:</strong> {{ athlete['medical_expiry'] or 'Δεν έχει καταχωρηθεί' }}</p>
+</div>
+<p class="lead">Η σελίδα αυτή είναι ο στόχος για QR-based lookup στο τοπικό prototype.</p>
+{% endblock %}

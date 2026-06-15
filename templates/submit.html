@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Καταχώρηση / Ανανέωση Αθλητή</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card form-grid">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <h2>Στοιχεία Συλλόγου</h2>
+  {% if fixed_club %}
+  <label>Σύλλογος
+    <input value="{{ fixed_club }}" readonly style="background:#e8edf5;cursor:not-allowed">
+    <input type="hidden" name="club_name" value="{{ fixed_club }}">
+  </label>
+  {% else %}
+  <label>Σύλλογος
+    <select name="club_name" required>
+      <option value="">-- Επιλογή --</option>
+      {% for c in clubs %}<option>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>Αριθμός Μητρώου Σωματείου<input name="club_registry"></label>
+  <label>Υπεύθυνος Συλλόγου<input name="club_contact_name" required></label>
+  <label>Email Συλλόγου<input name="club_email" type="email" required></label>
+  <label>Τηλέφωνο Συλλόγου<input name="club_phone"></label>
+
+  <h2>Στοιχεία Συμμετέχοντος</h2>
+  <label>Αριθμός Μητρώου Ομοσπονδίας<input name="httf_id" value="{{ next_httf_id }}" readonly style="background:#e8edf5;cursor:not-allowed"></label>
+  <label>Όνομα<input name="first_name" required></label>
+  <label>Επώνυμο<input name="last_name" required></label>
+  <label>Ημερομηνία Γέννησης<input name="birth_date" type="date" required id="birth_date"></label>
+  <label>Φύλο
+    <select name="gender" required>
+      <option value="">-- Επιλογή --</option>
+      {% for g in genders %}<option>{{ g }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Ιδιότητα
+    <select name="role" required>
+      <option value="">-- Επιλογή --</option>
+      {% for r in roles %}<option>{{ r }}</option>{% endfor %}
+    </select>
+  </label>
+
+  <h2>Αρχεία</h2>
+  <label>Ιατρική Βεβαίωση<input type="file" name="medical_file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+  <label>Ημερομηνία Λήξης Ιατρικής Βεβαίωσης<input name="medical_expiry" type="date"></label>
+  <label>Υπογεγραμμένοι Όροι Συμμετοχής<input type="file" name="terms_file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+  <label>Απόδειξη Πληρωμής<input type="file" name="payment_receipt_file" accept=".pdf,.jpg,.jpeg,.png"></label>
+  <label>Φωτογραφία Αθλητή<input type="file" name="photo_file" accept=".jpg,.jpeg,.png"></label>
+
+  <h2>Πληρωμή</h2>
+  <label>Τρόπος Πληρωμής
+    <select name="payment_method" required>
+      <option value="">-- Επιλογή --</option>
+      {% for item in payments %}<option>{{ item }}</option>{% endfor %}
+    </select>
+  </label>
+
+  <div id="guardian-section" style="display:none;grid-column:1/-1">
+    <h2>Στοιχεία Κηδεμόνα (μόνο για ανηλίκους)</h2>
+    <div class="form-grid">
+      <label>Ονοματεπώνυμο Κηδεμόνα<input name="guardian_name"></label>
+      <label>Email Κηδεμόνα<input name="guardian_email" type="email"></label>
+      <label>Τηλέφωνο Κηδεμόνα<input name="guardian_phone"></label>
+      <label>Σχέση με τον αθλητή
+        <select name="guardian_relation">
+          <option value="">-- Επιλογή --</option>
+          {% for item in relations %}<option>{{ item }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <label class="checkbox"><input type="checkbox" name="club_declaration" required> Το σωματείο επιβεβαιώνει ότι τηρεί στο αρχείο του το πρωτότυπο υπογεγραμμένο έντυπο.</label>
+
+  <div><button type="submit">Υποβολή</button></div>
+</form>
+<script>
+(function() {
+  var bd = document.getElementById('birth_date');
+  var gs = document.getElementById('guardian-section');
+  function check() {
+    if (!bd.value) { gs.style.display = 'none'; return; }
+    var dob = new Date(bd.value);
+    var today = new Date();
+    var age = today.getFullYear() - dob.getFullYear();
+    var m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    gs.style.display = age < 18 ? '' : 'none';
+  }
+  bd.addEventListener('change', check);
+  check();
+})();
+</script>
+{% endblock %}

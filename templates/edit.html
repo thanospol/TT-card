@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Επεξεργασία Εγγραφής — {{ athlete['httf_id'] }}</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card form-grid">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <h2>Στοιχεία Συλλόγου</h2>
+  {% if fixed_club %}
+  <label>Σύλλογος
+    <input value="{{ fixed_club }}" readonly style="background:#e8edf5;cursor:not-allowed">
+    <input type="hidden" name="club_name" value="{{ fixed_club }}">
+  </label>
+  {% else %}
+  <label>Σύλλογος
+    <select name="club_name" required>
+      <option value="">-- Επιλογή --</option>
+      {% for c in clubs %}<option {% if athlete['club_name'] == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>Αριθμός Μητρώου Σωματείου<input name="club_registry" value="{{ athlete['club_registry'] or '' }}"></label>
+  <label>Υπεύθυνος Συλλόγου<input name="club_contact_name" value="{{ athlete['club_contact_name'] or '' }}" required></label>
+  <label>Email Συλλόγου<input name="club_email" type="email" value="{{ athlete['club_email'] or '' }}" required></label>
+  <label>Τηλέφωνο Συλλόγου<input name="club_phone" value="{{ athlete['club_phone'] or '' }}"></label>
+
+  <h2>Στοιχεία Συμμετέχοντος</h2>
+  <label>Αριθμός Μητρώου Ομοσπονδίας<input value="{{ athlete['httf_id'] }}" readonly style="background:#e8edf5;cursor:not-allowed"></label>
+  <label>Όνομα<input name="first_name" value="{{ athlete['first_name'] }}" required></label>
+  <label>Επώνυμο<input name="last_name" value="{{ athlete['last_name'] }}" required></label>
+  <label>Ημερομηνία Γέννησης<input name="birth_date" type="date" value="{{ athlete['birth_date'] }}" required id="birth_date"></label>
+  <label>Φύλο
+    <select name="gender" required>
+      <option value="">-- Επιλογή --</option>
+      {% for g in genders %}<option {% if athlete['gender'] == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Ιδιότητα
+    <select name="role" required>
+      <option value="">-- Επιλογή --</option>
+      {% for r in roles %}<option {% if athlete['role'] == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+  </label>
+
+  <h2>Αρχεία</h2>
+  <p style="grid-column:1/-1;color:#5a6a7e;font-size:13px">Αν ανεβάσετε νέο αρχείο, αντικαθιστά το προηγούμενο. Αφήστε κενό για να διατηρηθεί το υπάρχον.</p>
+  <label>Ιατρική Βεβαίωση {% if athlete['medical_file'] %}<span style="color:#16a34a;font-size:12px">(υπάρχει)</span>{% endif %}<input type="file" name="medical_file" accept=".pdf,.jpg,.jpeg,.png"></label>
+  <label>Ημερομηνία Λήξης Ιατρικής Βεβαίωσης<input name="medical_expiry" type="date" value="{{ athlete['medical_expiry'] or '' }}"></label>
+  <label>Υπογεγραμμένοι Όροι Συμμετοχής {% if athlete['terms_file'] %}<span style="color:#16a34a;font-size:12px">(υπάρχει)</span>{% endif %}<input type="file" name="terms_file" accept=".pdf,.jpg,.jpeg,.png"></label>
+  <label>Απόδειξη Πληρωμής {% if athlete['payment_receipt_file'] %}<span style="color:#16a34a;font-size:12px">(υπάρχει)</span>{% endif %}<input type="file" name="payment_receipt_file" accept=".pdf,.jpg,.jpeg,.png"></label>
+  <label>Φωτογραφία Αθλητή {% if athlete['photo_file'] %}<span style="color:#16a34a;font-size:12px">(υπάρχει)</span>{% endif %}<input type="file" name="photo_file" accept=".jpg,.jpeg,.png"></label>
+
+  <h2>Πληρωμή</h2>
+  <label>Τρόπος Πληρωμής
+    <select name="payment_method" required>
+      <option value="">-- Επιλογή --</option>
+      {% for item in payments %}<option {% if athlete['payment_method'] == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+  </label>
+
+  <div id="guardian-section" style="display:none;grid-column:1/-1">
+    <h2>Στοιχεία Κηδεμόνα (μόνο για ανηλίκους)</h2>
+    <div class="form-grid">
+      <label>Ονοματεπώνυμο Κηδεμόνα<input name="guardian_name" value="{{ athlete['guardian_name'] or '' }}"></label>
+      <label>Email Κηδεμόνα<input name="guardian_email" type="email" value="{{ athlete['guardian_email'] or '' }}"></label>
+      <label>Τηλέφωνο Κηδεμόνα<input name="guardian_phone" value="{{ athlete['guardian_phone'] or '' }}"></label>
+      <label>Σχέση με τον αθλητή
+        <select name="guardian_relation">
+          <option value="">-- Επιλογή --</option>
+          {% for item in relations %}<option {% if athlete['guardian_relation'] == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <label class="checkbox"><input type="checkbox" name="club_declaration" {% if athlete['club_declaration'] %}checked{% endif %} required> Το σωματείο επιβεβαιώνει ότι τηρεί στο αρχείο του το πρωτότυπο υπογεγραμμένο έντυπο.</label>
+
+  <div><button type="submit">Αποθήκευση Αλλαγών</button></div>
+</form>
+<script>
+(function() {
+  var bd = document.getElementById('birth_date');
+  var gs = document.getElementById('guardian-section');
+  function check() {
+    if (!bd.value) { gs.style.display = 'none'; return; }
+    var dob = new Date(bd.value);
+    var today = new Date();
+    var age = today.getFullYear() - dob.getFullYear();
+    var m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    gs.style.display = age < 18 ? '' : 'none';
+  }
+  bd.addEventListener('change', check);
+  check();
+})();
+</script>
+{% endblock %}

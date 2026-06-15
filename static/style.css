@@ -1,0 +1,140 @@
+/* === HTTF — tischtennis.de inspired theme === */
+
+/* ---------- Reset & base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;background:#eef1f5;color:#222;line-height:1.5;font-size:15px}
+a{color:#004a99;text-decoration:none}
+a:hover{text-decoration:underline;color:#003070}
+img{max-width:100%;height:auto}
+
+/* ---------- Layout ---------- */
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* ---------- Top bar (dark navy, like DTTB) ---------- */
+.topbar{background:linear-gradient(180deg,#0a1628 0%,#162a4a 100%);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;max-width:1140px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;padding:10px 0;text-decoration:none;color:#fff}
+.brand:hover{text-decoration:none;color:#fff}
+.brand img{height:52px;width:auto;border-radius:4px;background:#fff;padding:2px}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-title{font-size:17px;font-weight:700;letter-spacing:.3px}
+.brand-subtitle{font-size:11px;color:#8fa8cc;font-weight:400;letter-spacing:.2px}
+
+/* ---------- Navigation ---------- */
+.main-nav{display:flex;gap:0;flex-wrap:wrap}
+.main-nav a{display:block;padding:18px 16px;color:#c5d4e8;font-size:13.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;border-bottom:3px solid transparent;transition:all .2s}
+.main-nav a:hover,.main-nav a.active{color:#fff;background:rgba(255,255,255,.07);border-bottom-color:#3b82f6;text-decoration:none}
+.user-pill{display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px;font-weight:700}
+.nav-form{display:flex;align-items:center}
+.nav-button{background:transparent;color:#c5d4e8;box-shadow:none;border-bottom:3px solid transparent;border-radius:0;padding:18px 16px;font-size:13.5px}
+.nav-button:hover{background:rgba(255,255,255,.07);box-shadow:none;color:#fff;border-bottom-color:#3b82f6}
+
+/* ---------- Breadcrumb / sub-header ---------- */
+.sub-header{background:#1a3a5c;padding:10px 0;border-bottom:2px solid #3b82f6}
+.sub-header .container{display:flex;align-items:center;gap:8px;color:#8fa8cc;font-size:13px}
+.sub-header a{color:#a8c4e0}
+.sub-header span{color:#fff;font-weight:600}
+
+/* ---------- Page title banner ---------- */
+.page-banner{background:linear-gradient(135deg,#0d2240 0%,#1a3a5c 100%);padding:28px 0 24px;margin-bottom:24px}
+.page-banner h1{color:#fff;font-size:26px;font-weight:700;letter-spacing:.2px}
+.page-banner .lead{color:#8fa8cc;margin-top:4px;font-size:14px}
+
+/* ---------- Main content ---------- */
+.main{padding:0 0 48px}
+
+/* ---------- Cards ---------- */
+.card{background:#fff;border-radius:6px;padding:22px 24px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:20px;border:1px solid #dfe3ea}
+.card h2{font-size:18px;color:#0d2240;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #3b82f6;font-weight:700}
+
+/* ---------- Stats grid ---------- */
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:24px}
+.stat-card{background:#fff;border-radius:6px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #dfe3ea;border-top:4px solid #3b82f6;text-align:center}
+.stat-card.eligible{border-top-color:#16a34a}
+.stat-card.pending{border-top-color:#eab308}
+.stat-card.blocked{border-top-color:#dc2626}
+.stat{font-size:38px;font-weight:800;color:#0d2240;line-height:1}
+.stat-label{font-size:13px;color:#5a6a7e;margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+
+/* ---------- Tables (DTTB Standings style) ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:#0d2240;color:#fff;padding:12px 14px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;border:none}
+thead th:first-child{border-radius:4px 0 0 0}
+thead th:last-child{border-radius:0 4px 0 0}
+tbody tr{border-bottom:1px solid #e5e9f0;transition:background .15s}
+tbody tr:nth-child(even){background:#f4f6fa}
+tbody tr:hover{background:#e8edf5}
+td{padding:11px 14px;vertical-align:middle}
+td a{font-weight:600}
+
+/* ---------- Badges / status ---------- */
+.badge{display:inline-block;padding:4px 12px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.green{background:#dcfce7;color:#166534}
+.amber{background:#fef9c3;color:#854d0e}
+.red{background:#fee2e2;color:#991b1b}
+.status-big{display:inline-block;padding:10px 20px;border-radius:4px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:14px}
+
+/* ---------- Forms ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.form-grid h2{grid-column:1/-1;margin-bottom:0;border-bottom:2px solid #3b82f6;padding-bottom:8px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#1a3a5c;font-size:14px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #c5cdd9;border-radius:4px;background:#fff;transition:border-color .2s,box-shadow .2s;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+textarea{min-height:100px;resize:vertical}
+.checkbox{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px}
+.checkbox input[type="checkbox"]{width:18px;height:18px;margin-top:2px}
+
+/* ---------- Buttons ---------- */
+button,.button{background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border:none;padding:11px 22px;border-radius:4px;cursor:pointer;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.3px;transition:all .2s;display:inline-block}
+button:hover,.button:hover{background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);box-shadow:0 2px 8px rgba(37,99,235,.3);text-decoration:none;color:#fff}
+.button.secondary{background:linear-gradient(180deg,#475569 0%,#334155 100%)}
+.button.secondary:hover{background:linear-gradient(180deg,#64748b 0%,#475569 100%)}
+
+/* ---------- Flash messages ---------- */
+.flash{padding:14px 18px;border-radius:4px;margin-bottom:16px;font-weight:600;font-size:14px;border-left:4px solid}
+.flash.success{background:#dcfce7;color:#166534;border-left-color:#16a34a}
+.flash.error{background:#fee2e2;color:#991b1b;border-left-color:#dc2626}
+
+/* ---------- Inline form ---------- */
+.inline-form{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+
+/* ---------- Row between ---------- */
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+
+/* ---------- Public card ---------- */
+.public-card{max-width:560px}
+.public-card h2{border-bottom:none;padding-bottom:0}
+.public-card p{margin-bottom:8px}
+
+/* ---------- Lead text ---------- */
+.lead{color:#5a6a7e;font-size:14px}
+
+/* ---------- Code ---------- */
+code{background:#e8edf5;padding:3px 8px;border-radius:4px;font-size:13px;color:#0d2240}
+
+/* ---------- Footer ---------- */
+.footer{background:#0a1628;color:#8fa8cc;padding:20px 0;text-align:center;font-size:12px;margin-top:40px}
+.footer a{color:#a8c4e0}
+
+/* ---------- Sponsors ---------- */
+.sponsors{background:#fff;padding:36px 0 28px;border-top:2px solid #e5e9f0}
+.sponsors h3{text-align:center;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#5a6a7e;margin-bottom:20px;font-weight:700}
+.sponsors-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 36px}
+.sponsors-grid a{display:flex;align-items:center;justify-content:center;opacity:.7;transition:opacity .2s;filter:grayscale(30%)}
+.sponsors-grid a:hover{opacity:1;filter:grayscale(0%)}
+.sponsors-grid img{max-height:54px;max-width:130px;width:auto;height:auto;object-fit:contain}
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px){
+  .topbar-inner{flex-direction:column;align-items:flex-start}
+  .main-nav{width:100%}
+  .main-nav a{padding:12px 14px;font-size:12px}
+  .grid.stats{grid-template-columns:repeat(2,1fr)}
+  .grid.two{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .page-banner h1{font-size:22px}
+  table{font-size:13px}
+  td,thead th{padding:8px 10px}
+}

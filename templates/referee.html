@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block banner %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Έλεγχος Διαιτητή</h1>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<form method="post" class="card inline-form">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <label>Αρ. Μητρώου Ομοσπονδίας / Επώνυμο / Αριθμός Δελτίου
+    <input name="query" value="{{ query }}" required>
+  </label>
+  <button type="submit">Αναζήτηση</button>
+</form>
+{% if query and not athletes %}
+<div class="flash error">Δεν βρέθηκε εγγραφή.</div>
+{% endif %}
+{% for athlete in athletes %}
+<div class="card public-card">
+  <div class="status-big {{ athlete['status']|status_class }}">{{ athlete['status'] }}</div>
+  <h2>{{ athlete['first_name'] }} {{ athlete['last_name'] }}</h2>
+  <p><strong>Αρ. Μητρώου Ομοσπονδίας:</strong> {{ athlete['httf_id'] }}</p>
+  <p><strong>Σύλλογος:</strong> {{ athlete['club_name'] }}</p>
+  <p><strong>Ιδιότητα:</strong> {{ athlete['role'] or '—' }}</p>
+  <p><strong>Αριθμός Δελτίου:</strong> {{ athlete['federation_license'] or '—' }}</p>
+  <p><strong>Ιατρική Βεβαίωση:</strong> {{ athlete['medical_expiry'] or 'Δεν έχει καταχωρηθεί' }}</p>
+</div>
+{% endfor %}
+{% endblock %}
